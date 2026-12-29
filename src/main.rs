@@ -601,9 +601,9 @@ fn run_pipewire_capture(
 ) -> Result<(), pw::Error> {
     pw::init();
 
-    let mainloop = pw::main_loop::MainLoop::new(None)?;
-    let context = pw::context::Context::new(&mainloop)?;
-    let core = context.connect(None)?;
+    let mainloop = pw::main_loop::MainLoopRc::new(None)?;
+    let context = pw::context::ContextRc::new(&mainloop, None)?;
+    let core = context.connect_rc(None)?;
 
     let user_data = StreamUserData {
         format: Default::default(),
@@ -628,7 +628,7 @@ fn run_pipewire_capture(
         "stream.capture.sink" => "true",
     };
 
-    let stream = pw::stream::Stream::new(&core, "pw-visualizer-capture", props)?;
+    let stream = pw::stream::StreamBox::new(&core, "pw-visualizer-capture", props)?;
 
     let _listener = stream
         .add_local_listener_with_user_data(user_data)

@@ -8,7 +8,7 @@ name = "nix-visualizer"
 path = "src/main.rs"
 
 [dependencies]
-pipewire = "0.8"
+pipewire = "0.10"
 realfft = "3"
 wide = "0.7"
 clap = { version = "4", features = ["derive"] }
